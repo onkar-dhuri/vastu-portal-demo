@@ -199,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Instant Demo Walkthrough</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Explore all 18 modules with sample data — no login required.</span>
           </div>
-          <a href="../admin-dashboard/AdminDashboard.html" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-90 transition-opacity">
+          <a href="../vastu_portal_executive_dashboard/code.html" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-90 transition-opacity">
             <span data-design-text-token="label-md" class="font-label text-label-md">Start Tour</span>
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
           </a>
@@ -275,7 +275,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Selected Role: <strong id="selected-role-label" class="text-on-surface">Admin</strong></span>
-            <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-sm text-secondary hover:underline">
+            <a href="../vastu_portal_executive_dashboard/code.html" class="font-label text-label-sm text-secondary hover:underline">
               <span data-design-text-token="label-sm">Open Dashboard Preview</span>
             </a>
           </footer>
@@ -361,7 +361,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('login-form').addEventListener('submit', function (e) {
         e.preventDefault();
         try { localStorage.setItem('vastu_role', activeRole); } catch (err) {}
-        feedbackText.innerHTML = 'Authenticated as <strong>' + presets[activeRole].label + '</strong>. <a href="../admin-dashboard/AdminDashboard.html" class="underline font-semibold">Open Executive Dashboard</a>';
+        feedbackText.innerHTML = 'Authenticated as <strong>' + presets[activeRole].label + '</strong>. <a href="../vastu_portal_executive_dashboard/code.html" class="underline font-semibold">Open Executive Dashboard</a>';
         feedback.hidden = false;
       });
 
