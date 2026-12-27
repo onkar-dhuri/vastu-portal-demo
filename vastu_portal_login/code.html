@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Vastu Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E6C364',
+        'on-primary': '#3D2E00',
+        'primary-container': '#C9A84C',
+        'on-primary-container': '#241A00',
+        'secondary': '#44E2CD',
+        'on-secondary': '#003731',
+        'secondary-container': '#03C6B2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#B9C4FF',
+        'on-tertiary': '#1E2B66',
+        'tertiary-container': '#9BA8EB',
+        'on-tertiary-container': '#041451',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'background': '#0C1322',
+        'on-background': '#DCE2F7',
+        'surface': '#0C1322',
+        'surface-dim': '#070E1D',
+        'surface-bright': '#323949',
+        'surface-container-lowest': '#070E1D',
+        'surface-container-low': '#141B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#232A3A',
+        'surface-container-highest': '#2E3545',
+        'on-surface': '#DCE2F7',
+        'on-surface-variant': '#A4ABBF',
+        'outline': '#575E70',
+        'outline-variant': '#293040',
+        'inverse-surface': '#DCE2F7',
+        'inverse-on-surface': '#141B2B',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand & Intelligence Panel -->
+    <aside class="lg:col-span-5 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-primary/15 border border-primary/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">domain</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">VASTU PORTAL</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Internal Intelligence Platform</span>
+          </div>
+        </div>
+
+        <!-- Positioning -->
+        <div class="flex flex-col gap-gutter-md max-w-prose pt-gutter-lg">
+          <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-secondary">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Employee Workspace • Demo Data
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            One Destination. Multiple Property Opportunities.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Centralized real estate intelligence, developer onboarding, inventory matching, and customer lead management across Western India.
+          </p>
+        </div>
+
+        <!-- Active Operating Regions -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Operating Regions</span>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mumbai (MMR)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">64</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Pune (PMR)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">41</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Goa (N &amp; S)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">19</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Ratnagiri</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">11</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sindhudurg</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Real Estate Intelligence. Lead Generation. Property Advisory.</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">v1.0 MVP</span>
+      </footer>
+    </aside>
+
+    <!-- Right Auth Workspace -->
+    <main class="lg:col-span-7 bg-surface-container-low p-gutter-lg lg:p-gutter-xl flex items-center justify-center">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+        <!-- Instant Demo Walkthrough Banner -->
+        <div class="bg-surface-container border border-secondary/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Instant Demo Walkthrough</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Explore all 18 modules with sample data — no login required.</span>
+          </div>
+          <a href="../admin-dashboard/AdminDashboard.html" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-90 transition-opacity">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Start Tour</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Sign In Card -->
+        <section id="login-card" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Employee Sign In</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Access is restricted to authorized Vastu Portal employees.
+            </p>
+          </header>
+
+          <!-- Demo Role Quick Switcher (Flow A) -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Demo Role Quick Fill</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Prototype Mode</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Select demo role">
+              <button type="button" data-demo-role="admin" class="role-preset-btn px-gutter-sm py-gutter-xs rounded border border-primary bg-primary/15 text-primary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Admin</span>
+              </button>
+              <button type="button" data-demo-role="sales" class="role-preset-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Sales Exec</span>
+              </button>
+              <button type="button" data-demo-role="backoffice" class="role-preset-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Back Office</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Email -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+                <input id="login-email" type="email" value="arjun.mehta@vastuportal.in" placeholder="name@vastuportal.in" inputmode="email" required class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Password -->
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+                <button id="show-forgot-btn" type="button" class="font-label text-label-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                  <span data-design-text-token="label-sm">Forgot password?</span>
+                </button>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span>
+                <input id="login-password" type="password" value="VastuAdmin@2026" autocomplete="current-password" required class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <button id="toggle-password-btn" type="button" aria-label="Toggle password visibility" class="absolute right-gutter-sm text-on-surface-variant hover:text-on-surface p-gutter-xs rounded">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Error / Success feedback -->
+            <div id="auth-feedback" hidden class="rounded bg-success-container border border-success/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-on-success-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span id="auth-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm">Signed in as Admin. Redirecting to Executive Dashboard...</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change mt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Vastu Portal</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Selected Role: <strong id="selected-role-label" class="text-on-surface">Admin</strong></span>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-sm text-secondary hover:underline">
+              <span data-design-text-token="label-sm">Open Dashboard Preview</span>
+            </a>
+          </footer>
+        </section>
+
+        <!-- Forgot Password Card (Hidden by default) -->
+        <section id="forgot-card" hidden class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Reset Employee Password</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Enter your Vastu Portal email. An Admin or system notification will send a temporary reset link.
+            </p>
+          </header>
+
+          <form id="forgot-form" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+                <input id="forgot-email" type="email" value="arjun.mehta@vastuportal.in" placeholder="name@vastuportal.in" required class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </label>
+
+            <div id="forgot-feedback" hidden class="rounded bg-success-container border border-success/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-on-success-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Password reset request logged for Admin review (Demo).</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="back-to-login-btn" type="button" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest font-label text-label-lg">
+                <span data-design-text-token="label-lg">Back to Sign In</span>
+              </button>
+              <button type="submit" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Request Reset</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var presets = {
+        admin: { email: 'arjun.mehta@vastuportal.in', pass: 'VastuAdmin@2026', label: 'Admin' },
+        sales: { email: 'rohan.kulkarni@vastuportal.in', pass: 'SalesExec@2026', label: 'Sales Executive' },
+        backoffice: { email: 'sneha.patil@vastuportal.in', pass: 'BackOffice@2026', label: 'Back Office Executive' }
+      };
+      var activeRole = 'admin';
+
+      var emailInput = document.getElementById('login-email');
+      var passInput = document.getElementById('login-password');
+      var roleLabel = document.getElementById('selected-role-label');
+      var feedback = document.getElementById('auth-feedback');
+      var feedbackText = document.getElementById('auth-feedback-text');
+
+      document.querySelectorAll('.role-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRole = btn.getAttribute('data-demo-role');
+          var p = presets[activeRole];
+          emailInput.value = p.email;
+          passInput.value = p.pass;
+          roleLabel.textContent = p.label;
+
+          document.querySelectorAll('.role-preset-btn').forEach(function (other) {
+            var isSelected = other === btn;
+            other.className = isSelected
+              ? 'role-preset-btn px-gutter-sm py-gutter-xs rounded border border-primary bg-primary/15 text-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'role-preset-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+        });
+      });
+
+      document.getElementById('toggle-password-btn').addEventListener('click', function () {
+        var isHidden = passInput.type === 'password';
+        passInput.type = isHidden ? 'text' : 'password';
+        document.getElementById('toggle-password-icon').textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        try { localStorage.setItem('vastu_role', activeRole); } catch (err) {}
+        feedbackText.innerHTML = 'Authenticated as <strong>' + presets[activeRole].label + '</strong>. <a href="../admin-dashboard/AdminDashboard.html" class="underline font-semibold">Open Executive Dashboard</a>';
+        feedback.hidden = false;
+      });
+
+      document.getElementById('show-forgot-btn').addEventListener('click', function () {
+        document.getElementById('login-card').hidden = true;
+        document.getElementById('forgot-card').hidden = false;
+      });
+
+      document.getElementById('back-to-login-btn').addEventListener('click', function () {
+        document.getElementById('forgot-card').hidden = true;
+        document.getElementById('login-card').hidden = false;
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('forgot-feedback').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

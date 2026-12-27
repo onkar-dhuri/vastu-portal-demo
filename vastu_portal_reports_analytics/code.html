@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — Vastu Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E6C364',
+        'on-primary': '#3D2E00',
+        'primary-container': '#C9A84C',
+        'on-primary-container': '#241A00',
+        'secondary': '#44E2CD',
+        'on-secondary': '#003731',
+        'secondary-container': '#03C6B2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#B9C4FF',
+        'on-tertiary': '#1E2B66',
+        'tertiary-container': '#9BA8EB',
+        'on-tertiary-container': '#041451',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'background': '#0C1322',
+        'on-background': '#DCE2F7',
+        'surface': '#0C1322',
+        'surface-dim': '#070E1D',
+        'surface-bright': '#323949',
+        'surface-container-lowest': '#070E1D',
+        'surface-container-low': '#141B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#232A3A',
+        'surface-container-highest': '#2E3545',
+        'on-surface': '#DCE2F7',
+        'on-surface-variant': '#A4ABBF',
+        'outline': '#575E70',
+        'outline-variant': '#293040',
+        'inverse-surface': '#DCE2F7',
+        'inverse-on-surface': '#141B2B',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary/15 border border-primary/40 flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span></div>
+          <div class="flex flex-col"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">VASTU PORTAL</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Intelligence CRM</span></div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../developers/DeveloperListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">business</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Developers</span></a>
+          <a href="../projects/ProjectListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span></a>
+          <a href="../leads/LeadsListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">real_estate_agent</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Leads &amp; Customers</span></a>
+          <a href="../follow-ups/FollowUps.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Follow-ups</span></a>
+          <a href="../email-centre/EmailCentre.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Email Centre</span></a>
+          <a href="../documents/DocumentRepository.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Documents</span></a>
+          <a href="../reports/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Reports &amp; Analytics</span></a>
+          <div class="my-gutter-xs border-t border-outline-variant"></div>
+          <a href="../employees/EmployeeManagement.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Employee Management</span></a>
+          <a href="../roles-permissions/RolesPermissions.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Roles &amp; Permissions</span></a>
+          <a href="../system-settings/SystemSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">System Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="bg-surface-container rounded p-gutter-sm border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Demo Data Active</span>
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        </div>
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-error transition-colors"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Dashboard</a>
+          <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Reports &amp; Analytics</span>
+        </nav>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV</span>
+          </button>
+          <button id="export-xlsx-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export Excel</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1400px] w-full mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Business Intelligence Reports</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">10 operational and revenue report modules with regional, employee, and date-range slicing.</p>
+          </div>
+          <span id="export-toast" hidden data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded bg-success-container text-on-success-container font-label text-label-sm">Report exported (Demo)</span>
+        </div>
+
+        <!-- Filters Bar -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Date Range</span>
+            <select id="rep-date" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+              <option value="30d">Last 30 Days</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="ytd">FY 2026–27 YTD</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Region</span>
+            <select id="rep-region" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+              <option value="All">All 5 Regions</option>
+              <option value="MMR">MMR (Mumbai Metropolitan)</option>
+              <option value="PMR">PMR (Pune Metropolitan)</option>
+              <option value="Ratnagiri">Ratnagiri</option>
+              <option value="Sindhudurg">Sindhudurg</option>
+              <option value="Goa">Goa (North &amp; South)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Employee</span>
+            <select id="rep-emp" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+              <option value="All">All Employees</option>
+              <option value="Sneha Patil">Sneha Patil (Sales Exec)</option>
+              <option value="Rohan Kulkarni">Rohan Kulkarni (Sales Exec)</option>
+              <option value="Priya Deshmukh">Priya Deshmukh (Back Office)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status</span>
+            <select id="rep-status" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+              <option value="All">All Statuses</option>
+              <option value="Active / Approved">Active / Approved</option>
+              <option value="Converted">Converted</option>
+              <option value="Pending">Pending Review</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- 10 Report Categories + Active View -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <aside class="lg:col-span-3 bg-surface-container border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs self-start">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">10 Report Categories</span>
+            <button type="button" data-rep="regional" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30 font-label text-label-md">1. Regional Performance</button>
+            <button type="button" data-rep="conversion" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">2. Lead Conversion Funnel</button>
+            <button type="button" data-rep="commission" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">3. Commission Revenue</button>
+            <button type="button" data-rep="sales-perf" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">4. Sales Exec Performance</button>
+            <button type="button" data-rep="developers" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">5. Developer Onboarding</button>
+            <button type="button" data-rep="inventory" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">6. Project Inventory</button>
+            <button type="button" data-rep="lead-gen" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">7. Lead Generation Sources</button>
+            <button type="button" data-rep="followups" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">8. Follow-up Compliance</button>
+            <button type="button" data-rep="docs" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">9. Document Compliance</button>
+            <button type="button" data-rep="email" class="rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md">10. Email Activity Log</button>
+          </aside>
+
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+            <!-- Summary Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Gross Sales Value</span>
+                <span id="kpi-gsv" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">₹ 214.8 Cr</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">+14.2% vs prior period</span>
+              </div>
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Net Commission Earned</span>
+                <span id="kpi-comm" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">₹ 4.28 Cr</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Avg 2.0% brokerage</span>
+              </div>
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lead-to-Booking Rate</span>
+                <span id="kpi-rate" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">9.6%</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">142 Bookings / 1,482 Leads</span>
+              </div>
+            </div>
+
+            <!-- Visual Chart -->
+            <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="rep-chart-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Regional Performance Breakdown</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">MMR • PMR • Ratnagiri • Sindhudurg • Goa</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="w-28 font-label text-label-md text-on-surface">MMR</span>
+                  <div class="flex-1 h-3 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 84%"></div></div>
+                  <span data-design-text-token="mono-sm" class="w-24 text-right font-mono text-mono-sm text-on-surface tabular-nums">₹ 1.92 Cr</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="w-28 font-label text-label-md text-on-surface">PMR</span>
+                  <div class="flex-1 h-3 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 62%"></div></div>
+                  <span data-design-text-token="mono-sm" class="w-24 text-right font-mono text-mono-sm text-on-surface tabular-nums">₹ 1.18 Cr</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="w-28 font-label text-label-md text-on-surface">Goa</span>
+                  <div class="flex-1 h-3 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 44%"></div></div>
+                  <span data-design-text-token="mono-sm" class="w-24 text-right font-mono text-mono-sm text-on-surface tabular-nums">₹ 0.74 Cr</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="w-28 font-label text-label-md text-on-surface">Ratnagiri</span>
+                  <div class="flex-1 h-3 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-tertiary rounded-full" style="width: 24%"></div></div>
+                  <span data-design-text-token="mono-sm" class="w-24 text-right font-mono text-mono-sm text-on-surface tabular-nums">₹ 0.28 Cr</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="w-28 font-label text-label-md text-on-surface">Sindhudurg</span>
+                  <div class="flex-1 h-3 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-tertiary rounded-full" style="width: 16%"></div></div>
+                  <span data-design-text-token="mono-sm" class="w-24 text-right font-mono text-mono-sm text-on-surface tabular-nums">₹ 0.16 Cr</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Report Table -->
+            <section class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-high/50">
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Region</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Active Projects</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Total Leads</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Conversions</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Commission</th>
+                  </tr>
+                </thead>
+                <tbody id="rep-tbody" class="divide-y divide-outline-variant">
+                  <tr data-region="MMR"><td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Mumbai Metropolitan Region (MMR)</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">64</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">612</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-success tabular-nums">62</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-primary tabular-nums">₹ 1.92 Cr</td></tr>
+                  <tr data-region="PMR"><td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Pune Metropolitan Region (PMR)</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">48</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">445</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-success tabular-nums">41</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-primary tabular-nums">₹ 1.18 Cr</td></tr>
+                  <tr data-region="Goa"><td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Goa (North &amp; South Goa)</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">26</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">228</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-success tabular-nums">22</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-primary tabular-nums">₹ 0.74 Cr</td></tr>
+                  <tr data-region="Ratnagiri"><td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Ratnagiri</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">12</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">118</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-success tabular-nums">11</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-primary tabular-nums">₹ 0.28 Cr</td></tr>
+                  <tr data-region="Sindhudurg"><td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Sindhudurg</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">8</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">79</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-success tabular-nums">6</td><td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-primary tabular-nums">₹ 0.16 Cr</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.rep-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.rep-cat-btn').forEach(function (b) {
+            b.className = 'rep-cat-btn text-left px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md';
+          });
+          btn.className = 'rep-cat-btn text-left px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30 font-label text-label-md';
+          document.getElementById('rep-chart-title').textContent = btn.textContent.replace(/^\d+\.\s*/, '') + ' Breakdown';
+        });
+      });
+
+      document.getElementById('rep-region').addEventListener('change', function () {
+        var r = this.value;
+        document.querySelectorAll('#rep-tbody tr').forEach(function (tr) {
+          tr.hidden = !(r === 'All' || tr.getAttribute('data-region') === r);
+        });
+      });
+
+      function showToast(msg) {
+        var t = document.getElementById('export-toast');
+        t.textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2500);
+      }
+      document.getElementById('export-csv-btn').addEventListener('click', function () { showToast('CSV Report downloaded (Demo)'); });
+      document.getElementById('export-xlsx-btn').addEventListener('click', function () { showToast('Excel Workbook downloaded (Demo)'); });
+    })();
+  </script>
+
+
+</body></html>

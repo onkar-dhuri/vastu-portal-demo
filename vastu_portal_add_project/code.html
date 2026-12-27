@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Project — Vastu Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E6C364',
+        'on-primary': '#3D2E00',
+        'primary-container': '#C9A84C',
+        'on-primary-container': '#241A00',
+        'secondary': '#44E2CD',
+        'on-secondary': '#003731',
+        'secondary-container': '#03C6B2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#B9C4FF',
+        'on-tertiary': '#1E2B66',
+        'tertiary-container': '#9BA8EB',
+        'on-tertiary-container': '#041451',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'background': '#0C1322',
+        'on-background': '#DCE2F7',
+        'surface': '#0C1322',
+        'surface-dim': '#070E1D',
+        'surface-bright': '#323949',
+        'surface-container-lowest': '#070E1D',
+        'surface-container-low': '#141B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#232A3A',
+        'surface-container-highest': '#2E3545',
+        'on-surface': '#DCE2F7',
+        'on-surface-variant': '#A4ABBF',
+        'outline': '#575E70',
+        'outline-variant': '#293040',
+        'inverse-surface': '#DCE2F7',
+        'inverse-on-surface': '#141B2B',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary/15 border border-primary/40 flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">VASTU PORTAL</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Intelligence CRM</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../developers/DeveloperListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">business</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Developers</span></a>
+          <a href="../projects/ProjectListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span></a>
+          <a href="../leads/LeadsListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">real_estate_agent</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Leads &amp; Customers</span></a>
+          <a href="../system-settings/SystemSettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Field Config</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <a href="../projects/ProjectListing.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to Projects</span>
+        </a>
+        <a href="../system-settings/SystemSettings.html" class="font-label text-label-sm text-secondary hover:underline"><span data-design-text-token="label-sm">Configure Mandatory Fields</span></a>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-5xl w-full mx-auto">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Project Onboarding Wizard</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">7-step project dossier. Required indicators (*) dynamically reflect Admin Field Configuration.</p>
+        </header>
+
+        <nav aria-label="Project steps" class="grid grid-cols-7 gap-gutter-xs bg-surface-container border border-outline-variant rounded-md p-gutter-xs">
+          <button type="button" data-pstep="1" class="pstep-tab px-gutter-xs py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm text-center"><span data-design-text-token="label-sm">1. Basic</span></button>
+          <button type="button" data-pstep="2" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">2. Details</span></button>
+          <button type="button" data-pstep="3" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">3. Configs</span></button>
+          <button type="button" data-pstep="4" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">4. Amenities</span></button>
+          <button type="button" data-pstep="5" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">5. Media</span></button>
+          <button type="button" data-pstep="6" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">6. Internal</span></button>
+          <button type="button" data-pstep="7" class="pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center"><span data-design-text-token="label-sm">7. Submit</span></button>
+        </nav>
+
+        <form id="proj-wizard-form" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div id="pstep-1" class="pstep-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Project Name *</span><input type="text" value="Lodha Sterling Annex" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Developer *</span><select class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"><option>Lodha Group</option><option>Godrej Properties Ltd.</option><option>Kalpataru Limited</option></select></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Region *</span><select class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"><option>MMR</option><option>PMR</option><option>Ratnagiri</option><option>Sindhudurg</option><option>Goa</option></select></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Locality &amp; City</span><input type="text" value="Kolshet Road, Thane" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+          </div>
+
+          <div id="pstep-2" hidden class="pstep-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs"><span id="lbl-rera" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">RERA Registration Number *</span><input type="text" value="P51700054821" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span id="lbl-possession" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expected Possession Date *</span><input type="text" value="Dec 2028" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Towers &amp; Floors</span><input type="text" value="4 Towers • G+32 Floors" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Total / Available Units</span><input type="text" value="420 Total / 168 Available" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+          </div>
+
+          <div id="pstep-3" hidden class="pstep-panel flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Multiple Unit Configurations &amp; Pricing</span>
+            <table class="w-full text-left border-collapse border border-outline-variant">
+              <thead><tr class="bg-surface-container-high/50 border-b border-outline-variant"><th class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">Config</th><th class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">Carpet Area</th><th class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">Price Range</th><th class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant">Available</th></tr></thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr><td class="px-gutter-md py-gutter-xs font-label text-label-md">2 BHK</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm">680 – 740 sq.ft</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm text-primary">₹1.32 Cr – ₹1.55 Cr</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm">92 units</td></tr>
+                <tr><td class="px-gutter-md py-gutter-xs font-label text-label-md">3 BHK</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm">960 – 1,120 sq.ft</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm text-primary">₹1.88 Cr – ₹2.35 Cr</td><td class="px-gutter-md py-gutter-xs font-mono text-mono-sm">76 units</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="pstep-4" hidden class="pstep-panel grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">Swimming Pool</span></label>
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">Gymnasium</span></label>
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">Clubhouse</span></label>
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">24x7 Security &amp; CCTV</span></label>
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">Covered Parking</span></label>
+            <label class="flex items-center gap-gutter-xs bg-surface-container-lowest p-gutter-sm rounded border border-outline-variant"><input type="checkbox" checked class="rounded text-primary"><span class="text-body-sm">Power Backup</span></label>
+          </div>
+
+          <div id="pstep-5" hidden class="pstep-panel flex flex-col gap-gutter-sm">
+            <div class="border border-dashed border-outline rounded-md p-gutter-lg text-center bg-surface-container-lowest">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">upload_file</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Project Brochure, Floor Plans, Price Lists, RERA Certificates</p>
+            </div>
+            <div class="bg-surface-container-high rounded p-gutter-sm flex justify-between"><span class="text-body-sm">Lodha_Sterling_Brochure_2026.pdf</span><span class="text-label-sm text-success">Attached</span></div>
+          </div>
+
+          <div id="pstep-6" hidden class="pstep-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Developer Sales Contact</span><input type="text" value="Rajiv Sharma (+91 98200 11223)" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Commission &amp; Mandate</span><input type="text" value="2.5% Exclusive Mandate" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"></label>
+          </div>
+
+          <div id="pstep-7" hidden class="pstep-panel flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ready to submit <strong>Lodha Sterling Annex</strong> (MMR • 2 &amp; 3 BHK • ₹1.32 Cr – ₹2.35 Cr) for Admin approval.</p>
+            <div id="proj-wiz-ok" hidden class="rounded bg-success-container border border-success/40 px-gutter-md py-gutter-sm text-on-success-container flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Project submitted for Admin verification (Demo).</span>
+              <a href="../projects/ProjectListing.html" class="font-label text-label-sm underline">View Project Listing</a>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+            <button id="p-prev" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md"><span data-design-text-token="label-md">Previous</span></button>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="p-next" type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Next Step</span></button>
+              <button id="p-sub" hidden type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Submit Project</span></button>
+            </div>
+          </footer>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var step = 1;
+      function go(n) {
+        step = n;
+        for (var i = 1; i <= 7; i++) document.getElementById('pstep-' + i).hidden = (i !== n);
+        document.querySelectorAll('.pstep-tab').forEach(function (t) {
+          var s = Number(t.getAttribute('data-pstep'));
+          t.className = s === n ? 'pstep-tab px-gutter-xs py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm text-center' : 'pstep-tab px-gutter-xs py-gutter-sm rounded text-on-surface-variant font-label text-label-sm text-center';
+        });
+        document.getElementById('p-next').hidden = (n === 7);
+        document.getElementById('p-sub').hidden = (n !== 7);
+      }
+      try {
+        if (localStorage.getItem('vastu_rera_mandatory') === 'false') {
+          document.getElementById('lbl-rera').textContent = 'RERA Registration Number (Optional)';
+        }
+      } catch (e) {}
+      document.querySelectorAll('.pstep-tab').forEach(function (t) { t.addEventListener('click', function () { go(Number(t.getAttribute('data-pstep'))); }); });
+      document.getElementById('p-prev').addEventListener('click', function () { if (step > 1) go(step - 1); });
+      document.getElementById('p-next').addEventListener('click', function () { if (step < 7) go(step + 1); });
+      document.getElementById('proj-wizard-form').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('proj-wiz-ok').hidden = false; });
+      go(1);
+    })();
+  </script>
+
+
+</body></html>

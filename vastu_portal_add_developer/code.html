@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Developer — Vastu Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E6C364',
+        'on-primary': '#3D2E00',
+        'primary-container': '#C9A84C',
+        'on-primary-container': '#241A00',
+        'secondary': '#44E2CD',
+        'on-secondary': '#003731',
+        'secondary-container': '#03C6B2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#B9C4FF',
+        'on-tertiary': '#1E2B66',
+        'tertiary-container': '#9BA8EB',
+        'on-tertiary-container': '#041451',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'background': '#0C1322',
+        'on-background': '#DCE2F7',
+        'surface': '#0C1322',
+        'surface-dim': '#070E1D',
+        'surface-bright': '#323949',
+        'surface-container-lowest': '#070E1D',
+        'surface-container-low': '#141B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#232A3A',
+        'surface-container-highest': '#2E3545',
+        'on-surface': '#DCE2F7',
+        'on-surface-variant': '#A4ABBF',
+        'outline': '#575E70',
+        'outline-variant': '#293040',
+        'inverse-surface': '#DCE2F7',
+        'inverse-on-surface': '#141B2B',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary/15 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">VASTU PORTAL</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Intelligence CRM</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../developers/DeveloperListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">business</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Developers</span></a>
+          <a href="../projects/ProjectListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span></a>
+          <a href="../leads/LeadsListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">real_estate_agent</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Leads &amp; Customers</span></a>
+          <a href="../follow-ups/FollowUps.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Follow-ups</span></a>
+          <a href="../email-centre/EmailCentre.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Email Centre</span></a>
+          <a href="../documents/DocumentRepository.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Documents</span></a>
+          <a href="../reports/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Reports &amp; Analytics</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../developers/DeveloperListing.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Developers</span>
+          </a>
+        </div>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-secondary">Demo Onboarding Wizard</span>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-4xl w-full mx-auto">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Developer Onboarding</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Complete the 5-step profile to submit a developer for Admin verification.</p>
+        </header>
+
+        <!-- 5-Step Indicator -->
+        <nav aria-label="Onboarding steps" class="grid grid-cols-5 gap-gutter-xs bg-surface-container border border-outline-variant rounded-md p-gutter-xs">
+          <button type="button" data-step="1" class="step-tab px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm text-center"><span data-design-text-token="label-sm">1. Company Info</span></button>
+          <button type="button" data-step="2" class="step-tab px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center"><span data-design-text-token="label-sm">2. Contact Info</span></button>
+          <button type="button" data-step="3" class="step-tab px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center"><span data-design-text-token="label-sm">3. Business Info</span></button>
+          <button type="button" data-step="4" class="step-tab px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center"><span data-design-text-token="label-sm">4. Documents</span></button>
+          <button type="button" data-step="5" class="step-tab px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center"><span data-design-text-token="label-sm">5. Review &amp; Submit</span></button>
+        </nav>
+
+        <!-- Step Panels -->
+        <form id="dev-wizard-form" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Step 1: Company Info -->
+          <div id="step-1" class="step-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Developer / Company Name *</span>
+              <input type="text" value="Konkan Horizon Developers Pvt. Ltd." required class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company Type</span>
+              <select class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary">
+                <option>Private Limited</option>
+                <option>Public Limited</option>
+                <option>LLP</option>
+                <option>Partnership Firm</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Registered Address</span>
+              <input type="text" value="402, Marine Chambers, Maruti Mandir Road, Ratnagiri" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">City &amp; State</span>
+              <input type="text" value="Ratnagiri, Maharashtra" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">PIN Code &amp; Years of Experience</span>
+              <input type="text" value="415612 • 14 Years" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Website</span>
+              <input type="url" value="https://konkanhorizon.in" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MahaRERA Registration Details</span>
+              <input type="text" value="P52800049120" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary">
+            </label>
+          </div>
+
+          <!-- Step 2: Contact Info -->
+          <div id="step-2" hidden class="step-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Primary Contact Person *</span>
+              <input type="text" value="Mandar Sawant" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Designation</span>
+              <input type="text" value="Director — Sales &amp; Alliances" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mobile Number *</span>
+              <input type="tel" value="+91 94224 18290" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Address *</span>
+              <input type="email" value="mandar@konkanhorizon.in" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+          </div>
+
+          <!-- Step 3: Business Info -->
+          <div id="step-3" hidden class="step-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Regions of Operation</span>
+              <input type="text" value="Ratnagiri, Sindhudurg" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Partnership Type</span>
+              <select class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+                <option>Exclusive Mandate</option>
+                <option>Preferred Partner</option>
+                <option>Standard Empanelled</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Commission Structure</span>
+              <input type="text" value="2.5% Base + 0.5% Volume Slab" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Specialisation</span>
+              <input type="text" value="Coastal Residential &amp; Villa Plots" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+          </div>
+
+          <!-- Step 4: Documents -->
+          <div id="step-4" hidden class="step-panel flex flex-col gap-gutter-md">
+            <div class="border border-dashed border-outline rounded-md p-gutter-xl text-center bg-surface-container-lowest flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Upload Developer Documents</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Company Profile, RERA Certificates, Registration &amp; Mandate Agreements (PDF, JPG, PNG)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              <div class="bg-surface-container-high rounded p-gutter-sm border border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Konkan_Horizon_RERA_Cert.pdf</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Attached</span>
+              </div>
+              <div class="bg-surface-container-high rounded p-gutter-sm border border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mandate_Agreement_2026.pdf</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Attached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Review & Submit -->
+          <div id="step-5" hidden class="step-panel flex flex-col gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Submission Summary</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Konkan Horizon Developers Pvt. Ltd. • Ratnagiri • Exclusive Mandate (2.5% + 0.5%) • 2 Compliance Documents Attached</p>
+            </div>
+            <div id="wizard-feedback" hidden class="rounded bg-success-container border border-success/40 px-gutter-md py-gutter-sm text-on-success-container flex items-center justify-between gap-gutter-md">
+              <span id="wizard-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm">Developer record submitted for Admin verification.</span>
+              <a href="../developers/DeveloperListing.html" class="font-label text-label-sm underline"><span data-design-text-token="label-sm">View in Directory</span></a>
+            </div>
+          </div>
+
+          <!-- Wizard Footer Actions -->
+          <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <button id="save-draft-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md"><span data-design-text-token="label-md">Save as Draft</span></button>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="prev-step-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md"><span data-design-text-token="label-md">Previous</span></button>
+              <button id="next-step-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Next Step</span></button>
+              <button id="submit-dev-btn" hidden type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Submit for Verification</span></button>
+            </div>
+          </footer>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var currentStep = 1;
+      function showStep(n) {
+        currentStep = n;
+        for (var i = 1; i <= 5; i++) {
+          document.getElementById('step-' + i).hidden = (i !== n);
+        }
+        document.querySelectorAll('.step-tab').forEach(function (t) {
+          var s = Number(t.getAttribute('data-step'));
+          t.className = s === n
+            ? 'step-tab px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm text-center'
+            : 'step-tab px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm text-center';
+        });
+        document.getElementById('prev-step-btn').disabled = (n === 1);
+        document.getElementById('next-step-btn').hidden = (n === 5);
+        document.getElementById('submit-dev-btn').hidden = (n !== 5);
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (t) {
+        t.addEventListener('click', function () { showStep(Number(t.getAttribute('data-step'))); });
+      });
+      document.getElementById('prev-step-btn').addEventListener('click', function () { if (currentStep > 1) showStep(currentStep - 1); });
+      document.getElementById('next-step-btn').addEventListener('click', function () { if (currentStep < 5) showStep(currentStep + 1); });
+      document.getElementById('save-draft-btn').addEventListener('click', function () {
+        showStep(5);
+        document.getElementById('wizard-feedback-text').textContent = 'Developer profile saved as Draft (Demo).';
+        document.getElementById('wizard-feedback').hidden = false;
+      });
+      document.getElementById('dev-wizard-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('wizard-feedback-text').textContent = 'Developer profile submitted for Admin verification (Demo).';
+        document.getElementById('wizard-feedback').hidden = false;
+      });
+      showStep(1);
+    })();
+  </script>
+
+
+</body></html>

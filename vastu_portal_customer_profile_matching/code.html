@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile &amp; Project Matching — Vastu Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E6C364',
+        'on-primary': '#3D2E00',
+        'primary-container': '#C9A84C',
+        'on-primary-container': '#241A00',
+        'secondary': '#44E2CD',
+        'on-secondary': '#003731',
+        'secondary-container': '#03C6B2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#B9C4FF',
+        'on-tertiary': '#1E2B66',
+        'tertiary-container': '#9BA8EB',
+        'on-tertiary-container': '#041451',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'background': '#0C1322',
+        'on-background': '#DCE2F7',
+        'surface': '#0C1322',
+        'surface-dim': '#070E1D',
+        'surface-bright': '#323949',
+        'surface-container-lowest': '#070E1D',
+        'surface-container-low': '#141B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#232A3A',
+        'surface-container-highest': '#2E3545',
+        'on-surface': '#DCE2F7',
+        'on-surface-variant': '#A4ABBF',
+        'outline': '#575E70',
+        'outline-variant': '#293040',
+        'inverse-surface': '#DCE2F7',
+        'inverse-on-surface': '#141B2B',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary/15 border border-primary/40 flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span></div>
+          <div class="flex flex-col"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">VASTU PORTAL</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Intelligence CRM</span></div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../leads/LeadsListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary/15 text-primary border border-primary/30"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">real_estate_agent</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Leads &amp; Customers</span></a>
+          <a href="../projects/ProjectListing.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span></a>
+          <a href="../follow-ups/FollowUps.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Follow-ups</span></a>
+          <a href="../email-centre/EmailCentre.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Email Centre</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <a href="../leads/LeadsListing.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to Leads</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lead Status:</span>
+            <select id="lead-status-select" class="rounded bg-surface-container border border-outline-variant px-gutter-sm py-gutter-xs font-label text-label-md text-primary">
+              <option>New Lead</option><option>Verification Pending</option><option>Contacted</option><option selected>Qualified</option><option>Project Matched</option><option>Shared with Developer</option><option>Site Visit Planned</option><option>Site Visit Completed</option><option>Negotiation</option><option>Converted</option><option>Lost</option><option>On Hold</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1400px] w-full mx-auto">
+        <!-- Customer Summary -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">VP-LD-1084</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Siddharth Deshmukh</h1>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">+91 98201 33410 • siddharth.d@gmail.com • Source: Instagram • Assigned: Rohan Kulkarni</p>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Budget</span><span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums">₹1.80 Cr</span></div>
+            <div class="flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Requirement</span><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">3 BHK • 950+ sq.ft</span></div>
+            <div class="flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Location</span><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">MMR • Thane / Goregaon</span></div>
+          </div>
+        </section>
+
+        <!-- Project Matching + Follow-up & Timeline -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+          <!-- Customer-Project Matching (Flow D & H) -->
+          <article class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Recommended Project Matches</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Auto-matched by Budget, Config &amp; Region</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Kalpataru Paramount</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">96% Match</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Thane West • 3 BHK (980 sq.ft) • ₹1.72 Cr – ₹1.95 Cr • Jun 2027</span>
+                </div>
+                <button type="button" class="add-match-btn px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Add to Profile</button>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Rustomjee Urbania</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">89% Match</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Thane West • 3 BHK (1,050 sq.ft) • ₹1.85 Cr – ₹2.10 Cr • Ready to Move</span>
+                </div>
+                <button type="button" class="add-match-btn px-gutter-md py-gutter-xs rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm">Add to Profile</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Log Follow-up & Activity Timeline -->
+          <article class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Log Follow-up &amp; Timeline</h2>
+            <form id="followup-form" class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <select id="fu-type" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-on-surface"><option>Phone Call</option><option>WhatsApp</option><option>Email</option><option>Site Visit</option><option>Meeting</option></select>
+                <input id="fu-date" type="date" value="2026-12-29" class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-on-surface">
+              </div>
+              <textarea id="fu-note" rows="2" placeholder="Enter follow-up notes..." class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-on-surface">Customer liked Kalpataru Paramount floor plan; requested site visit Saturday 11 AM.</textarea>
+              <button type="submit" class="self-end px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Save Follow-up</span></button>
+            </form>
+            <ul id="timeline-list" class="flex flex-col gap-gutter-sm text-body-sm">
+              <li class="flex flex-col border-l-2 border-primary pl-gutter-sm"><span class="text-on-surface font-semibold">Rohan Kulkarni • Phone Call</span><span class="text-on-surface-variant">Qualified budget ₹1.80 Cr for 3 BHK in Thane/Goregaon • 27 Dec, 13:15</span></li>
+              <li class="flex flex-col border-l-2 border-outline-variant pl-gutter-sm"><span class="text-on-surface font-semibold">System • Lead Created</span><span class="text-on-surface-variant">Captured via Instagram Campaign • 27 Dec, 13:05</span></li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.add-match-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Shortlisted';
+          btn.className = 'px-gutter-md py-gutter-xs rounded bg-success-container text-on-success-container font-label text-label-sm';
+        });
+      });
+      document.getElementById('followup-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var li = document.createElement('li');
+        li.className = 'flex flex-col border-l-2 border-secondary pl-gutter-sm';
+        li.innerHTML = '<span class="text-on-surface font-semibold">Rohan Kulkarni • ' + document.getElementById('fu-type').value + '</span><span class="text-on-surface-variant">' + document.getElementById('fu-note').value + ' (Next: ' + document.getElementById('fu-date').value + ')</span>';
+        document.getElementById('timeline-list').prepend(li);
+      });
+    })();
+  </script>
+
+
+</body></html>
